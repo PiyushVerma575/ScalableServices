@@ -1,0 +1,21 @@
+# Order Service Data & Documentation
+
+This folder contains documentation and sample data related to the Order Service.
+
+## Responsibilities
+- Order creation and management
+- Seat reservation coordination
+- Payment integration
+- Ticket generation
+
+## Key Features
+- End-to-end workflow handling
+- Failure handling (seat release & payment rollback)
+- Idempotent operations
+- Inter-service communication
+
+## Workflow Covered
+1. Seat Reservation
+2. Order Creation
+3. Payment Processing
+4. Confirmation / Failure Handling

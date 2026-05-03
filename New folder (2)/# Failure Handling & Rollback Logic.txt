@@ -1,0 +1,30 @@
+# Failure Handling & Rollback Logic
+
+## Scenario 1: Payment Failure
+
+- Payment Service returns FAILED
+- Order Service triggers:
+  - Seat release API
+  - Order status updated to FAILED
+
+## Scenario 2: Timeout / No Response
+
+- Retry mechanism applied
+- Idempotency key prevents duplicate payment
+
+## Scenario 3: Partial Failure
+
+- Payment success but order not updated
+- Recovery using idempotency + retry
+
+## Key Mechanisms
+
+### 1. Idempotency
+- Prevent duplicate payments
+- Unique idempotency key per request
+
+### 2. Seat TTL
+- Auto release after 15 minutes
+
+### 3. Compensation Logic
+- Reverse actions instead of distributed transactions

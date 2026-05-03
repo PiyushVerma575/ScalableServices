@@ -1,0 +1,16 @@
+# Sequence Flow
+
+User → Order Service → Seating Service → Payment Service
+
+## Flow
+
+1. User → Order Service (create order)
+2. Order Service → Seating Service (reserve seats)
+3. Order Service → Payment Service (charge)
+4. Payment Service → Order Service (status)
+
+## On Success:
+Order Service → Confirm booking
+
+## On Failure:
+Order Service → Seating Service (release seats)

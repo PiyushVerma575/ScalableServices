@@ -1,0 +1,25 @@
+# End-to-End Order Workflow
+
+## Steps:
+
+1. User selects event and seats
+2. Order Service calls Seating Service
+   - Seats reserved with TTL (15 mins)
+
+3. Order Service creates order (PENDING)
+
+4. Order Service calls Payment Service
+   - POST /payments/charge
+
+5. Payment Response:
+   - SUCCESS → Confirm order
+   - FAILED → Trigger rollback
+
+6. On Success:
+   - Seats permanently booked
+   - Order marked CONFIRMED
+   - Ticket generated
+
+7. On Failure:
+   - Seats released
+   - Order marked FAILED

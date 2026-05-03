@@ -1,0 +1,35 @@
+# API Samples
+
+## Create Order
+POST /v1/orders
+
+Request:
+{
+  "eventId": "123",
+  "seats": ["A1", "A2"],
+  "userId": "U001"
+}
+
+## Payment Request
+POST /v1/payments/charge
+
+{
+  "orderId": "ORD123",
+  "amount": 500
+}
+
+## Seat Reservation
+POST /v1/seats/reserve
+
+{
+  "eventId": "123",
+  "seats": ["A1", "A2"]
+}
+
+## Seat Release
+POST /v1/seats/release
+
+{
+  "eventId": "123",
+  "seats": ["A1", "A2"]
+}
